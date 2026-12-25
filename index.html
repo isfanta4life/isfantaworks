@@ -2949,9 +2949,9 @@
                     </div>
                     <div class="bento-bottom-row">
                       <span class="bento-price">${escapeHtml(cardPriceText)}</span>
-                      <button class="bento-buy-btn" type="button" data-index="${idx}" title="Buy License">
+                      <button class="bento-buy-btn" type="button" data-index="${idx}" title="View Licenses">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                        <span>Buy</span>
+                        <span>View</span>
                       </button>
                     </div>
                   </div>
@@ -9690,7 +9690,6 @@
       </div>
     </div>
 
-  
   <!-- [FANTA_CART_START] -->
   <div class="widget HTML" id="HTML15">
     <div class="widget-content">
@@ -9701,8 +9700,13 @@
           <path d="M16 10a4 4 0 0 1-8 0"></path>
         </svg>
         <span class="fanta-cart-label">CART</span>
-        <span id="fantaCartBadge" class="fanta-cart-badge">0</span>
+        <span class="fanta-cart-badge fanta-cart-badge-sync">0</span>
       </button>
+
+      <div id="fantaCartToast" class="fanta-cart-toast" role="status" aria-live="polite">
+        <span id="fantaCartToastText" class="fanta-cart-toast-text">Added to cart</span>
+        <button id="fantaCartToastBtn" class="fanta-cart-toast-btn" type="button">View Cart</button>
+      </div>
 
       <div id="fantaCartOverlay" class="fanta-cart-overlay" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="fanta-cart-drawer">
@@ -9712,6 +9716,14 @@
               <h3 class="fanta-cart-title">Your Cart <span id="fantaCartHeaderCount">(0)</span></h3>
             </div>
             <button id="fantaCartCloseBtn" class="fanta-cart-close" type="button" aria-label="Close Cart">&times;</button>
+          </div>
+
+          <div id="fantaCartPostBanner" class="fanta-cart-post-banner">
+            <span>Opened Payhip checkout — finished paying?</span>
+            <div class="fanta-post-actions">
+              <button id="fantaPostClearBtn" class="fanta-post-btn is-danger" type="button">Clear Cart</button>
+              <button id="fantaPostKeepBtn" class="fanta-post-btn" type="button">Keep</button>
+            </div>
           </div>
 
           <div id="fantaCartItems" class="fanta-cart-items"></div>
@@ -9734,6 +9746,7 @@
       </div>
 
       <style>
+        /* Botón Carrito en barra superior */
         .fanta-cart-trigger {
           position: absolute !important;
           right: 98px !important;
@@ -9783,6 +9796,52 @@
         .fanta-cart-trigger.has-items .fanta-cart-badge { background: #ff2079 !important; color: #ffffff !important; }
         .fanta-cart-trigger.is-bumped { transform: translateY(-50%) scale(1.12) !important; border-color: #ff2079 !important; }
 
+        /* Botón circular de carrito DENTRO de los modales */
+        .fanta-modal-cart-btn {
+          position: relative !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          width: 36px !important;
+          height: 36px !important;
+          min-width: 36px !important;
+          min-height: 36px !important;
+          border-radius: 50% !important;
+          background: rgba(255, 255, 255, 0.88) !important;
+          border: 1px solid rgba(15, 23, 42, 0.1) !important;
+          color: #0f172a !important;
+          cursor: pointer !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          flex-shrink: 0 !important;
+          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+          transition: all 0.2s ease !important;
+          box-sizing: border-box !important;
+          overflow: visible !important;
+        }
+        .fanta-modal-cart-btn svg { width: 14px !important; height: 14px !important; pointer-events: none !important; display: block !important; }
+        .fanta-modal-cart-btn:hover { border-color: #ff2079 !important; color: #ff2079 !important; transform: translateY(-1px) !important; }
+        .fanta-modal-cart-btn.is-bumped { transform: scale(1.14) !important; border-color: #ff2079 !important; color: #ff2079 !important; }
+        .fanta-modal-cart-btn .fanta-cart-badge {
+          position: absolute !important;
+          top: -4px !important;
+          right: -4px !important;
+          min-width: 16px !important;
+          height: 16px !important;
+          padding: 0 4px !important;
+          font-size: 9px !important;
+          background: #0f172a !important;
+          color: #ffffff !important;
+          border: 1.5px solid #ffffff !important;
+          pointer-events: none !important;
+        }
+        .fanta-modal-cart-btn.has-items .fanta-cart-badge { background: #ff2079 !important; }
+        .fanta-modal-cart-btn:not(.has-items) .fanta-cart-badge { display: none !important; }
+
+        @media (min-width: 1025px) {
+          .fc-title-main, .sk-dossier-title { padding-right: 220px !important; }
+        }
+
         @media (max-width: 1024px) {
           .fanta-cart-trigger {
             right: auto !important;
@@ -9795,6 +9854,7 @@
           .fanta-cart-label { display: none !important; }
         }
 
+        /* Botones Add to Cart dentro de los modales (FIX: sin !important en display para poder ocultarlo en gratis) */
         #fullCanvasLicenseModal .fc-actions-row,
         .fanta-dual-actions {
           display: flex !important;
@@ -9820,7 +9880,7 @@
           font-family: inherit !important;
           font-size: 12.5px !important;
           font-weight: 900 !important;
-          display: inline-flex !important;
+          display: inline-flex;
           align-items: center !important;
           justify-content: center !important;
           gap: 6px !important;
@@ -9829,6 +9889,7 @@
           white-space: nowrap !important;
           box-sizing: border-box !important;
         }
+        .fanta-add-cart-btn.is-hidden { display: none !important; }
         .fanta-add-cart-btn:hover:not(:disabled) {
           border-color: #ff2079 !important;
           color: #ff2079 !important;
@@ -9850,11 +9911,57 @@
           .fanta-add-cart-btn { width: 100% !important; height: 42px !important; }
         }
 
+        /* Toast flotante por encima de los modales */
+        .fanta-cart-toast {
+          position: fixed !important;
+          bottom: 24px !important;
+          left: 50% !important;
+          transform: translate(-50%, 140%) !important;
+          z-index: 1000012 !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 12px !important;
+          padding: 10px 10px 10px 16px !important;
+          background: #0f172a !important;
+          color: #ffffff !important;
+          border: 1px solid rgba(255, 255, 255, 0.14) !important;
+          border-radius: 999px !important;
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+          font-size: 12px !important;
+          font-weight: 700 !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+          transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease !important;
+          max-width: calc(100vw - 24px) !important;
+          box-sizing: border-box !important;
+        }
+        body.player-active .fanta-cart-toast { bottom: 86px !important; }
+        .fanta-cart-toast.is-visible {
+          opacity: 1 !important;
+          pointer-events: auto !important;
+          transform: translate(-50%, 0) !important;
+        }
+        .fanta-cart-toast-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+        .fanta-cart-toast-btn {
+          border: none !important;
+          border-radius: 999px !important;
+          background: #ff2079 !important;
+          color: #ffffff !important;
+          font-family: inherit !important;
+          font-size: 11px !important;
+          font-weight: 900 !important;
+          padding: 6px 12px !important;
+          cursor: pointer !important;
+          white-space: nowrap !important;
+          flex-shrink: 0 !important;
+        }
+
+        /* Drawer del Carrito */
         .fanta-cart-overlay {
           position: fixed !important;
           inset: 0 !important;
           z-index: 1000010 !important;
-          background: rgba(15, 23, 42, 0.42) !important;
+          background: rgba(15, 23, 42, 0.45) !important;
           backdrop-filter: blur(8px) !important;
           -webkit-backdrop-filter: blur(8px) !important;
           display: flex !important;
@@ -9868,7 +9975,7 @@
           width: 100%;
           max-width: 390px;
           height: 100%;
-          background: rgba(255, 255, 255, 0.96);
+          background: rgba(255, 255, 255, 0.97);
           border-left: 1px solid rgba(15, 23, 42, 0.08);
           box-shadow: -20px 0 50px rgba(15, 23, 42, 0.18);
           display: flex;
@@ -9885,6 +9992,37 @@
         .fanta-cart-title span { color: #64748b; font-size: 14px; }
         .fanta-cart-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.1); background: rgba(15, 23, 42, 0.04); color: #0f172a; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
         .fanta-cart-close:hover { background: #0f172a; color: #ffffff; transform: rotate(90deg); }
+
+        .fanta-cart-post-banner {
+          display: none;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          margin-top: 10px;
+          padding: 9px 11px;
+          border-radius: 11px;
+          background: rgba(255, 32, 121, 0.08);
+          border: 1px solid rgba(255, 32, 121, 0.25);
+          font-size: 10.5px;
+          font-weight: 700;
+          color: #0f172a;
+          flex-shrink: 0;
+        }
+        .fanta-cart-post-banner.is-visible { display: flex; }
+        .fanta-post-actions { display: flex; gap: 5px; flex-shrink: 0; }
+        .fanta-post-btn {
+          border: 1px solid rgba(15, 23, 42, 0.15);
+          background: #ffffff;
+          color: #0f172a;
+          font-family: inherit;
+          font-size: 10px;
+          font-weight: 800;
+          padding: 4px 8px;
+          border-radius: 7px;
+          cursor: pointer;
+        }
+        .fanta-post-btn.is-danger { background: #ff2079; border-color: #ff2079; color: #ffffff; }
+
         .fanta-cart-items { flex: 1; overflow-y: auto; padding: 14px 2px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
         .fanta-cart-empty { margin: auto; text-align: center; color: #64748b; font-size: 12.5px; font-weight: 600; line-height: 1.5; padding: 20px; }
         .fanta-cart-item { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 10px; padding: 9px; border-radius: 14px; background: rgba(15, 23, 42, 0.035); border: 1px solid rgba(15, 23, 42, 0.07); }
@@ -9892,7 +10030,20 @@
         .fanta-cart-item-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
         .fanta-cart-item-kind { font-size: 8px; font-weight: 900; font-family: monospace, sans-serif; color: #ff2079; letter-spacing: 0.06em; text-transform: uppercase; }
         .fanta-cart-item-title { font-size: 13px; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+        .fanta-cart-item-subrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
         .fanta-cart-item-tier { font-size: 10.5px; font-weight: 600; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .fanta-cart-item-edit {
+          border: none;
+          background: transparent;
+          color: #ff2079;
+          font-family: inherit;
+          font-size: 10px;
+          font-weight: 800;
+          cursor: pointer;
+          padding: 0;
+          text-decoration: underline;
+          flex-shrink: 0;
+        }
         .fanta-cart-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
         .fanta-cart-item-price { font-size: 13px; font-weight: 900; font-family: monospace, sans-serif; color: #0f172a; }
         .fanta-cart-item-del { width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(15, 23, 42, 0.07); color: #64748b; font-size: 14px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -9908,13 +10059,25 @@
         .fanta-cart-checkout-btn:hover:not(:disabled) { background: #ff2079; transform: translateY(-1.5px); box-shadow: 0 8px 20px rgba(255, 32, 121, 0.35); }
         .fanta-cart-checkout-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        body.dark-mode .fanta-cart-trigger { background: rgba(15, 23, 42, 0.92) !important; border-color: rgba(255, 255, 255, 0.16) !important; color: #f8fafc !important; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important; }
+        /* Modo oscuro */
+        body.dark-mode .fanta-cart-trigger,
+        body.dark-mode .fanta-modal-cart-btn {
+          background: rgba(15, 23, 42, 0.92) !important;
+          border-color: rgba(255, 255, 255, 0.16) !important;
+          color: #f8fafc !important;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
+        }
+        body.dark-mode .fanta-modal-cart-btn .fanta-cart-badge { border-color: #0f172a !important; }
         body.dark-mode .fanta-cart-badge { background: rgba(255, 255, 255, 0.18) !important; }
-        body.dark-mode .fanta-cart-trigger.has-items .fanta-cart-badge { background: #ff2079 !important; }
+        body.dark-mode .fanta-cart-trigger.has-items .fanta-cart-badge,
+        body.dark-mode .fanta-modal-cart-btn.has-items .fanta-cart-badge { background: #ff2079 !important; }
         body.dark-mode .fanta-add-cart-btn { background: rgba(255, 255, 255, 0.06) !important; border-color: rgba(255, 255, 255, 0.18) !important; color: #ffffff !important; }
         body.dark-mode .fanta-add-cart-btn:hover:not(:disabled) { border-color: #ff2079 !important; color: #ff2079 !important; }
         body.dark-mode .fanta-cart-drawer { background: rgba(15, 23, 42, 0.97); border-left-color: rgba(255, 255, 255, 0.1); }
         body.dark-mode .fanta-cart-header, body.dark-mode .fanta-cart-footer { border-color: rgba(255, 255, 255, 0.08); }
+        body.dark-mode .fanta-cart-post-banner { color: #f8fafc; background: rgba(255, 32, 121, 0.14); border-color: rgba(255, 32, 121, 0.35); }
+        body.dark-mode .fanta-post-btn { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.18); color: #ffffff; }
+        body.dark-mode .fanta-post-btn.is-danger { background: #ff2079; border-color: #ff2079; }
         body.dark-mode .fanta-cart-title, body.dark-mode .fanta-cart-item-title, body.dark-mode .fanta-cart-item-price, body.dark-mode .fanta-cart-summary strong { color: #ffffff; }
         body.dark-mode .fanta-cart-close { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); color: #ffffff; }
         body.dark-mode .fanta-cart-close:hover { background: #ffffff; color: #0f172a; }
@@ -9930,6 +10093,8 @@
       (function () {
         'use strict';
         const STORAGE_KEY = 'fanta_cart_v1';
+        const POST_KEY = 'fanta_cart_post_ck';
+        let toastTimer = null;
 
         function escapeHtml(str) {
           return String(str == null ? '' : str)
@@ -9964,6 +10129,24 @@
           return null;
         }
 
+        function showToast(text) {
+          const toast = document.getElementById('fantaCartToast');
+          const txt = document.getElementById('fantaCartToastText');
+          if (!toast || !txt) return;
+          if (toast.parentNode !== document.body) document.body.appendChild(toast);
+          txt.textContent = text;
+          toast.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3600);
+        }
+
+        function bumpCartTriggers() {
+          document.querySelectorAll('#fantaCartTriggerBtn, .fanta-modal-cart-btn').forEach(el => {
+            el.classList.add('is-bumped');
+            setTimeout(() => el.classList.remove('is-bumped'), 320);
+          });
+        }
+
         window.FantaCart = {
           items: [],
           load() {
@@ -9981,27 +10164,50 @@
             const idx = this.items.findIndex(x => x.payhipId === item.payhipId);
             if (idx !== -1) this.items[idx] = item;
             else this.items.push(item);
+            try { sessionStorage.removeItem(POST_KEY); } catch (e) {}
             this.save();
             this.render();
-            const trig = document.getElementById('fantaCartTriggerBtn');
-            if (trig) {
-              trig.classList.add('is-bumped');
-              setTimeout(() => trig.classList.remove('is-bumped'), 320);
-            }
+            bumpCartTriggers();
+            showToast('\u2713 ' + item.title + ' (' + item.tierLabel + ')');
             return true;
           },
           removeItem(payhipId) {
             this.items = this.items.filter(x => x.payhipId !== payhipId);
+            if (this.items.length === 0) {
+              try { sessionStorage.removeItem(POST_KEY); } catch (e) {}
+            }
             this.save();
             this.render();
           },
           clear() {
             this.items = [];
+            try { sessionStorage.removeItem(POST_KEY); } catch (e) {}
             this.save();
             this.render();
           },
+          editItem(payhipId) {
+            const item = this.items.find(x => x.payhipId === payhipId);
+            if (!item) return;
+            this.close();
+            const norm = s => decodeHtml(s || '').trim().toUpperCase();
+            if (item.kind === 'Beat License' && window.FantaCatalogBeats && window.FantaLicenseModal) {
+              const beat = window.FantaCatalogBeats.find(b => b.payhipId === item.payhipId || norm(b.title) === norm(item.title));
+              if (beat) {
+                window.FantaLicenseModal.open(beat);
+                if (item.tierNum) setTimeout(() => window.FantaLicenseModal.setTier(item.tierNum), 40);
+              }
+            } else if (item.kind === 'Soundkit' && window.FantaSoundkitsData && window.FantaOpenSoundkitModal) {
+              const kit = window.FantaSoundkitsData.getAllKits().find(k => norm(k.title) === norm(item.title));
+              if (kit) window.FantaOpenSoundkitModal(kit.id, item.isDemo ? 'demo' : 'full');
+            } else if (item.kind === 'Tool / Plugin' && window.FantaToolsData && window.FantaOpenToolModal) {
+              const tool = window.FantaToolsData.getAll().find(t => t.payhipId === item.payhipId || norm(t.title) === norm(item.title));
+              if (tool) window.FantaOpenToolModal(tool);
+            }
+          },
           open() {
             const ov = document.getElementById('fantaCartOverlay');
+            const toast = document.getElementById('fantaCartToast');
+            if (toast) toast.classList.remove('is-visible');
             if (!ov) return;
             if (ov.parentNode !== document.body) document.body.appendChild(ov);
             this.render();
@@ -10026,31 +10232,36 @@
               }
             });
             const url = 'https://payhip.com/buy?' + params.join('&');
-            console.log('[FantaCart] Checkout URL:', url);
-            this.close();
+            try { sessionStorage.setItem(POST_KEY, '1'); } catch (e) {}
+            this.render();
             window.open(url, '_blank');
           },
           render() {
             const count = this.items.length;
             const total = this.items.reduce((s, it) => s + (Number(it.price) || 0), 0);
             const trig = document.getElementById('fantaCartTriggerBtn');
-            const badge = document.getElementById('fantaCartBadge');
             const headerCount = document.getElementById('fantaCartHeaderCount');
             const listEl = document.getElementById('fantaCartItems');
             const totalEl = document.getElementById('fantaCartTotal');
             const ckBtn = document.getElementById('fantaCartCheckoutBtn');
             const ckLbl = document.getElementById('fantaCartCheckoutLabel');
+            const postBanner = document.getElementById('fantaCartPostBanner');
 
-            if (badge) badge.textContent = String(count);
+            document.querySelectorAll('.fanta-cart-badge-sync').forEach(b => { b.textContent = String(count); });
             if (trig) trig.classList.toggle('has-items', count > 0);
+            document.querySelectorAll('.fanta-modal-cart-btn').forEach(b => b.classList.toggle('has-items', count > 0));
             if (headerCount) headerCount.textContent = '(' + count + ')';
             if (totalEl) totalEl.textContent = formatMoney(total);
             if (ckLbl) ckLbl.textContent = 'Checkout (' + formatMoney(total) + ')';
             if (ckBtn) ckBtn.disabled = count === 0;
 
+            let showPost = false;
+            try { showPost = (sessionStorage.getItem(POST_KEY) === '1' && count > 0); } catch (e) {}
+            if (postBanner) postBanner.classList.toggle('is-visible', showPost);
+
             if (!listEl) return;
             if (count === 0) {
-              listEl.innerHTML = '<div class="fanta-cart-empty">Your cart is empty.<br/>Select a beat license, soundkit, or tool and click <strong>Add to Cart</strong>.</div>';
+              listEl.innerHTML = '<div class="fanta-cart-empty">Your cart is empty.<br/>Open a beat, soundkit, or paid tool and click <strong>Add to Cart</strong>.</div>';
               return;
             }
 
@@ -10060,7 +10271,10 @@
                 <div class="fanta-cart-item-info">
                   <span class="fanta-cart-item-kind">${escapeHtml(item.kind)}</span>
                   <span class="fanta-cart-item-title">${escapeHtml(item.title)}</span>
-                  <span class="fanta-cart-item-tier">${escapeHtml(item.tierLabel)}</span>
+                  <div class="fanta-cart-item-subrow">
+                    <span class="fanta-cart-item-tier">${escapeHtml(item.tierLabel)}</span>
+                    <button class="fanta-cart-item-edit" type="button" data-edit-id="${escapeHtml(item.payhipId)}">Edit</button>
+                  </div>
                 </div>
                 <div class="fanta-cart-item-right">
                   <button class="fanta-cart-item-del" type="button" data-del-id="${escapeHtml(item.payhipId)}" title="Remove">&times;</button>
@@ -10072,6 +10286,9 @@
             listEl.querySelectorAll('[data-del-id]').forEach(btn => {
               btn.onclick = () => this.removeItem(btn.getAttribute('data-del-id'));
             });
+            listEl.querySelectorAll('[data-edit-id]').forEach(btn => {
+              btn.onclick = () => this.editItem(btn.getAttribute('data-edit-id'));
+            });
           }
         };
 
@@ -10079,7 +10296,7 @@
           if (!btn) return;
           const span = btn.querySelector('span');
           btn.classList.add('is-added');
-          if (span) span.textContent = '✓ Added';
+          if (span) span.textContent = '\u2713 Added';
           setTimeout(() => {
             btn.classList.remove('is-added');
             if (span) span.textContent = defaultLabel;
@@ -10090,9 +10307,43 @@
           const btn = document.createElement('button');
           btn.id = id;
           btn.type = 'button';
-          btn.className = 'fanta-add-cart-btn';
+          btn.className = 'fanta-add-cart-btn is-hidden';
           btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M12 11v6"></path><path d="M9 14h6"></path></svg><span>Add to Cart</span>';
           return btn;
+        }
+
+        function createModalCartIconButton(id) {
+          const btn = document.createElement('button');
+          btn.id = id;
+          btn.type = 'button';
+          btn.className = 'fanta-modal-cart-btn';
+          btn.title = 'Open Cart';
+          btn.setAttribute('aria-label', 'Open Cart');
+          btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span class="fanta-cart-badge fanta-cart-badge-sync">0</span>';
+          btn.onclick = (e) => { e.stopPropagation(); window.FantaCart.open(); };
+          return btn;
+        }
+
+        function mountModalHeaderCartButtons() {
+          // Beat modal
+          const fcTop = document.querySelector('#fullCanvasLicenseModal .fc-top-actions');
+          if (fcTop && !document.getElementById('fcModalCartIcon')) {
+            const closeBtn = document.getElementById('closeFullCanvasBtn');
+            fcTop.insertBefore(createModalCartIconButton('fcModalCartIcon'), closeBtn || null);
+          }
+          // Soundkit modal (soporta .sk-top-actions en móvil)
+          const skTop = document.querySelector('#soundkitDossierModal .sk-top-actions') || document.querySelector('#soundkitDossierModal .sk-dossier-top-bar');
+          if (skTop && !document.getElementById('skModalCartIcon')) {
+            const closeBtn = document.getElementById('closeSkDossierBtn');
+            skTop.insertBefore(createModalCartIconButton('skModalCartIcon'), closeBtn || null);
+          }
+          // Tool modal
+          const toolTop = document.querySelector('#toolDossierModal .tool-dossier-top-bar');
+          if (toolTop && !document.getElementById('toolModalCartIcon')) {
+            const closeBtn = document.getElementById('closeToolDossierBtn');
+            toolTop.insertBefore(createModalCartIconButton('toolModalCartIcon'), closeBtn || null);
+          }
+          window.FantaCart.render();
         }
 
         function mountTriggerAndModals() {
@@ -10103,6 +10354,10 @@
           const ov = document.getElementById('fantaCartOverlay');
           if (ov && ov.parentNode !== document.body) document.body.appendChild(ov);
 
+          const toast = document.getElementById('fantaCartToast');
+          if (toast && toast.parentNode !== document.body) document.body.appendChild(toast);
+
+          // 1. Modal de Beats
           const fcRow = document.querySelector('#fullCanvasLicenseModal .fc-actions-row');
           const fcPay = document.getElementById('fcDirectPayBtn');
           if (fcRow && fcPay && !document.getElementById('fcAddToCartBtn')) {
@@ -10124,6 +10379,7 @@
                 title: decodeHtml(modal.currentBeat.title),
                 kind: 'Beat License',
                 tierLabel: labels[idx],
+                tierNum: modal.currentTier,
                 price: price,
                 cover: modal.currentBeat.cover || ''
               });
@@ -10131,6 +10387,7 @@
             });
           }
 
+          // 2. Modal de Soundkits
           const skCheckout = document.getElementById('skDossierCheckoutBtn');
           if (skCheckout && !document.getElementById('skAddToCartBtn')) {
             const wrap = document.createElement('div');
@@ -10150,6 +10407,7 @@
                 title: info.title,
                 kind: 'Soundkit',
                 tierLabel: info.tierLabel,
+                isDemo: info.isDemo,
                 price: info.price,
                 cover: info.cover
               });
@@ -10157,6 +10415,7 @@
             });
           }
 
+          // 3. Modal de Tools
           const toolDl = document.getElementById('toolDownloadBtn');
           if (toolDl && !document.getElementById('toolAddToCartBtn')) {
             const wrap = document.createElement('div');
@@ -10182,16 +10441,18 @@
               flashAdded(toolCartBtn, 'Add to Cart');
             });
           }
+
+          mountModalHeaderCartButtons();
         }
 
         function getCurrentKitSelection() {
           const titleEl = document.getElementById('skDossierTitle');
           const data = window.FantaSoundkitsData;
           if (!titleEl || !data || !data.getAllKits) return null;
-          const title = titleEl.textContent.trim();
-          const kit = data.getAllKits().find(k => (k.title || '').trim() === title);
+          const title = titleEl.textContent.trim().toUpperCase();
+          const kit = data.getAllKits().find(k => (k.title || '').trim().toUpperCase() === title);
           if (!kit) return null;
-          const isDemo = document.getElementById('skTabDemo')?.classList.contains('is-active');
+          const isDemo = Boolean(document.getElementById('skTabDemo')?.classList.contains('is-active'));
           const link = isDemo ? kit.demoLink : kit.fullLink;
           const price = parsePrice(isDemo ? kit.demoPrice : kit.fullPrice);
           const parsed = extractPayhipFromUrl(link);
@@ -10201,6 +10462,7 @@
             variantId: parsed ? parsed.variantId : '',
             title: decodeHtml(kit.title),
             tierLabel: isDemo ? 'Demo Pack' : 'Full Archive',
+            isDemo: isDemo,
             price: price,
             cover: kit.cover || ''
           };
@@ -10210,8 +10472,8 @@
           const titleEl = document.getElementById('toolTitle');
           const data = window.FantaToolsData;
           if (!titleEl || !data || !data.getAll) return null;
-          const title = titleEl.textContent.trim();
-          const tool = data.getAll().find(t => (t.title || '').trim() === title);
+          const title = titleEl.textContent.trim().toUpperCase();
+          const tool = data.getAll().find(t => (t.title || '').trim().toUpperCase() === title);
           if (!tool) return null;
           const price = parsePrice(tool.price);
           return {
@@ -10225,23 +10487,27 @@
         }
 
         function syncModalCartButtons() {
+          mountModalHeaderCartButtons();
+
           const fcBtn = document.getElementById('fcAddToCartBtn');
           const fcPay = document.getElementById('fcDirectPayBtn');
           if (fcBtn && fcPay) {
             const m = window.FantaLicenseModal;
             const keys = ['mp3', 'wav', 'stems'];
             const p = (m && m.currentBeat && m.currentTier) ? parsePrice(m.currentBeat.prices && m.currentBeat.prices[keys[m.currentTier - 1]]) : 0;
-            fcBtn.style.display = (!fcPay.disabled && p > 0) ? 'inline-flex' : 'none';
+            fcBtn.classList.toggle('is-hidden', !(!fcPay.disabled && p > 0));
           }
+
           const skBtn = document.getElementById('skAddToCartBtn');
           if (skBtn) {
             const info = getCurrentKitSelection();
-            skBtn.style.display = (info && info.canCart) ? 'inline-flex' : 'none';
+            skBtn.classList.toggle('is-hidden', !(info && info.canCart));
           }
+
           const toolBtn = document.getElementById('toolAddToCartBtn');
           if (toolBtn) {
             const info = getCurrentToolSelection();
-            toolBtn.style.display = (info && info.canCart) ? 'inline-flex' : 'none';
+            toolBtn.classList.toggle('is-hidden', !(info && info.canCart));
           }
         }
 
@@ -10255,11 +10521,20 @@
           const ov = document.getElementById('fantaCartOverlay');
           const clear = document.getElementById('fantaCartClearBtn');
           const ck = document.getElementById('fantaCartCheckoutBtn');
+          const toastBtn = document.getElementById('fantaCartToastBtn');
+          const postClear = document.getElementById('fantaPostClearBtn');
+          const postKeep = document.getElementById('fantaPostKeepBtn');
 
           if (trig) trig.onclick = () => window.FantaCart.open();
           if (close) close.onclick = () => window.FantaCart.close();
           if (clear) clear.onclick = () => window.FantaCart.clear();
           if (ck) ck.onclick = () => window.FantaCart.checkout();
+          if (toastBtn) toastBtn.onclick = () => window.FantaCart.open();
+          if (postClear) postClear.onclick = () => window.FantaCart.clear();
+          if (postKeep) postKeep.onclick = () => {
+            try { sessionStorage.removeItem(POST_KEY); } catch (e) {}
+            window.FantaCart.render();
+          };
           if (ov) ov.addEventListener('click', (e) => { if (e.target === ov) window.FantaCart.close(); });
 
           document.addEventListener('keydown', (e) => {
@@ -10271,15 +10546,15 @@
 
           document.addEventListener('click', (e) => {
             if (e.target.closest('.fc-tier-card, .sk-seg-tab, .bento-buy-btn, .sk-explore-btn, .tool-bento-card, .tool-view-btn')) {
-              setTimeout(syncModalCartButtons, 30);
+              setTimeout(syncModalCartButtons, 40);
             }
           });
 
-          ['fullCanvasLicenseModal', 'soundkitDossierModal', 'toolDossierModal'].forEach(id => {
+          ['fullCanvasLicenseModal', 'soundkitDossierModal', 'toolDossierModal', 'skTabDemo', 'skTabFull'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             try {
-              new MutationObserver(() => setTimeout(syncModalCartButtons, 20))
+              new MutationObserver(() => setTimeout(syncModalCartButtons, 25))
                 .observe(el, { attributes: true, attributeFilter: ['class'] });
             } catch (e) {}
           });
