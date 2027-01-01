@@ -3182,12 +3182,68 @@ navBtn.classList.toggle('is-visible', hasOverflow);
 navBtn.classList.toggle('is-at-bottom', isAtBottom);
 }, 50);
 }
-function fetchTools() {
-window.FantaFetchBloggerFeed('/feeds/posts/default/-/' + TOOL_TAG + '?alt=json&max-results=50')
-.then(data => {
-if (data && data.feed && data.feed.entry && data.feed.entry.length > 0) {
-allTools = data.feed.entry.map((entry, i) => parseToolEntry(entry, i)).filter(Boolean);
+function normalizeToolFromJson(t, i) {
+if (!t || typeof t !== 'object') return null;
+const title = String(t.title || ('Tool ' + (i + 1))).trim();
+const appUrl = String(t.appUrl || '').trim();
+const isWeb = Boolean(t.isWeb) || Boolean(appUrl);
+const youtubeId = extractYouTubeId(t.youtubeId || t.youtube || '');
+const videoThumb = String(t.videoThumb || '').trim();
+let cover = String(t.cover || '').trim();
+let cardCover = String(t.cardCover || cover).trim();
+let coverFallback = String(t.coverFallback || '').trim();
+let coverIsVertical = Boolean(t.coverIsVertical);
+if (!cover && youtubeId) {
+cover = 'https://i.ytimg.com/vi/' + youtubeId + '/oar2.jpg';
+cardCover = cover;
+coverFallback = 'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg';
+coverIsVertical = true;
+} else if (!cover && videoThumb) {
+cover = videoThumb;
+cardCover = videoThumb;
+coverIsVertical = true;
 }
+const rawCat = String(t.category || (isWeb ? 'Web App' : 'Utility')).trim();
+const toArr = (v) => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
+const versArr = toArr(t.versions).map(v => ({
+version: String((v && v.version) || '').trim(),
+date: String((v && v.date) || '').trim(),
+size: String((v && v.size) || '').trim(),
+variantId: String((v && v.variantId) || '').trim(),
+changelog: String((v && v.changelog) || '').trim()
+})).filter(v => v.version);
+return {
+id: 'tool_' + i,
+originalIndex: i,
+slug: String(t.slug || slugify(title)),
+title: title,
+cover: cover,
+cardCover: cardCover || cover,
+coverFallback: coverFallback,
+coverIsVertical: coverIsVertical,
+isWeb: isWeb,
+appUrl: appUrl,
+youtubeId: youtubeId,
+payhipId: String(t.payhipId || '').trim(),
+category: rawCat,
+categoriesList: toArr(t.categoriesList).length ? toArr(t.categoriesList) : parseCategories(rawCat),
+version: String(t.version || '1.0').trim(),
+size: String(t.size || (isWeb ? 'Online' : '—')).trim(),
+platform: String(t.platform || (isWeb ? 'Web / Browser' : 'Windows / Mac')).trim(),
+price: String(t.price !== undefined && t.price !== null ? t.price : '0').trim(),
+badge: String(t.badge !== undefined && t.badge !== null ? t.badge : (isWeb ? 'ONLINE' : '')).trim().toUpperCase(),
+descEs: String(t.descEs || '').trim(),
+descEn: String(t.descEn || '').trim(),
+featuresEs: toArr(t.featuresEs).map(s => String(s).trim()).filter(Boolean),
+featuresEn: toArr(t.featuresEn).map(s => String(s).trim()).filter(Boolean),
+versions: versArr,
+captures: toArr(t.captures).map(s => String(s).trim()).filter(Boolean),
+videoUrl: String(t.videoUrl || '').trim(),
+videoThumb: videoThumb
+};
+}
+function finishToolsLoad(list) {
+allTools = Array.isArray(list) ? list : [];
 window.FantaToolsData = {
 getAll: () => allTools,
 getById: (id) => allTools.find(t => t.id === id),
@@ -3198,18 +3254,29 @@ getToolGradient: getToolGradient
 if (typeof window.FantaToolsOnReady === 'function') window.FantaToolsOnReady();
 window.dispatchEvent(new Event('fantaToolsReady'));
 initCatalog();
+}
+function fetchToolsFromBloggerLegacy() {
+window.FantaFetchBloggerFeed('/feeds/posts/default/-/' + TOOL_TAG + '?alt=json&max-results=50')
+.then(data => {
+const parsed = (data && data.feed && data.feed.entry && data.feed.entry.length > 0)
+? data.feed.entry.map((entry, i) => parseToolEntry(entry, i)).filter(Boolean)
+: [];
+finishToolsLoad(parsed);
 })
-.catch(() => {
-window.FantaToolsData = window.FantaToolsData || {
-getAll: () => [],
-getById: () => null,
-getBySlug: () => null,
-slugify: slugify,
-getToolGradient: getToolGradient
-};
-window.dispatchEvent(new Event('fantaToolsReady'));
-initCatalog();
-});
+.catch(() => finishToolsLoad([]));
+}
+function fetchTools() {
+if (location.protocol === 'file:') { fetchToolsFromBloggerLegacy(); return; }
+fetch('./tools.json?t=' + Date.now())
+.then(r => r.ok ? r.json() : null)
+.then(arr => {
+if (Array.isArray(arr) && arr.length > 0) {
+const normalized = arr.map((t, i) => normalizeToolFromJson(t, i)).filter(Boolean);
+if (normalized.length > 0) { finishToolsLoad(normalized); return; }
+}
+fetchToolsFromBloggerLegacy();
+})
+.catch(() => fetchToolsFromBloggerLegacy());
 }
 function initCatalog() {
 buildCategoryOptions();
@@ -3689,7 +3756,10 @@ window.open(currentTool.appUrl, '_blank');
 return;
 }
 if (currentTool.payhipId) {
-const url = buildPayhipCheckoutUrl(currentTool.payhipId);
+const pid = String(currentTool.payhipId).trim();
+const isDirectUrl = /^https?:\/\//i.test(pid) && !/payhip\.com\/b\//i.test(pid);
+const cleanId = pid.replace(/^https?:\/\/(www\.)?payhip\.com\/b\//i, '').split(/[?#]/)[0];
+const url = isDirectUrl ? pid : buildPayhipCheckoutUrl(cleanId);
 window.FantaCloseToolModal();
 window.open(url, '_blank');
 }
