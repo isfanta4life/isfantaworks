@@ -1191,7 +1191,7 @@ btn.classList.add('is-visible');
 btn.classList.toggle('is-at-bottom', isAtBottom);
 }, 60);
 }
-function fetchBloggerBeats(){if(location.protocol==='file:'){fetchFromBloggerLegacy();return;}fetch('./beats.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(arr=>{if(Array.isArray(arr)&&arr.length>0){allBeats=arr;initCatalog();return;}fetchFromBloggerLegacy();}).catch(()=>fetchFromBloggerLegacy());}
+function fetchBloggerBeats(){if(location.protocol==='file:'){fetchFromBloggerLegacy();return;}fetch('./beats.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(arr=>{if(Array.isArray(arr)&&arr.length>0){arr.forEach(b=>{if(b.badge==='NEW'||b.badge==='NUEVO')b.badge='';});if(!arr[0].badge)arr[0].badge='NEW';allBeats=arr;initCatalog();return;}fetchFromBloggerLegacy();}).catch(()=>fetchFromBloggerLegacy());}
 function fetchFromBloggerLegacy(){
 window.FantaFetchBloggerFeed('/feeds/posts/default/-/beat?alt=json&max-results=150')
 .then(data => {
