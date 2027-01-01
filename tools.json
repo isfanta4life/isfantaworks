@@ -2,8 +2,8 @@
     {
         "title":  "Isfanta-tune Pro",
         "slug":  "isfanta-tune-pro",
-        "cover":  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJTFTw2zsC2ySr1wruyxmixYlM9FupYkqP8OqOvQtAVdCon0jDRcrWMbdRl8qJHy_voNEgoa1pkzSwL3RoSo8fnA1VJAWY6R7b2gQmvwdtFLnTBet8jVdaj3yPiJEUb1NWyBE8_ADos_0aP8TaQlBW7kK3Serv_66uCnR-Q18VXXleuKSYBI4osykzT18/s1600/image.png",
-        "cardCover":  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJTFTw2zsC2ySr1wruyxmixYlM9FupYkqP8OqOvQtAVdCon0jDRcrWMbdRl8qJHy_voNEgoa1pkzSwL3RoSo8fnA1VJAWY6R7b2gQmvwdtFLnTBet8jVdaj3yPiJEUb1NWyBE8_ADos_0aP8TaQlBW7kK3Serv_66uCnR-Q18VXXleuKSYBI4osykzT18/s1600/image.png",
+        "cover":  "https://isfanta4life.github.io/isfantaworks/tools-img/isfanta-tune-pro-1ab83b.jpg",
+        "cardCover":  "https://isfanta4life.github.io/isfantaworks/tools-img/isfanta-tune-pro-1ab83b.jpg",
         "coverFallback":  "",
         "coverIsVertical":  false,
         "isWeb":  false,
@@ -15,11 +15,11 @@
                                "Vst3",
                                "Vocal-Pitch"
                            ],
-        "version":  "2.0.0",
-        "size":  "6.5 MB",
+        "version":  "2.1.0",
+        "size":  "6.3 MB",
         "platform":  "Windows 64-bit / macOS Universal / Linux x64",
         "price":  "19",
-        "badge":  "NEW",
+        "badge":  "UPDATE",
         "descEs":  "Afinador vocal VST3 en tiempo real de última generación y ultra liviano en CPU. Combina corrección precisa con YIN adaptativo, vibrato inteligente con ducking automático, entrada MIDI en vivo, interfaz vectorial moderna personalizable con modo Light UI y soporte para Windows, macOS (Apple Silicon + Intel) y Linux.",
         "descEn":  "Next-gen real-time VST3 vocal pitch corrector that is ultra-light on CPU. Combines precision adaptive YIN tuning, smart vibrato with automatic ducking, live MIDI input, a modern customizable vector UI with Light UI mode, and native builds for Windows, macOS (Apple Silicon + Intel), and Linux.",
         "featuresEs":  [
@@ -53,6 +53,13 @@
                            "Verified: 11/11 DSP tests \u0026 47/47 Steinberg VST3 Validator"
                        ],
         "versions":  [
+                         {
+                             "version":  "2.1.0",
+                             "date":  "2027-01-01",
+                             "size":  "6.3 MB",
+                             "variantId":  "",
+                             "changelog":  "Novedades v2.1.0**\n\n- **DSP y Afinación:** nueva curva extendida de *Retune Speed* (desde natural hasta hard-tune/robot), *Humanize* más orgánico, *Low-Latency* más estable, *A4 Ref Hz* suavizado y fix en el *Preview* del piano con bypass.\n\n- **UI y Temas:** tema claro mejorado con mayor contraste, orbe y pantalla OLED más limpios y sincronización corregida entre piano, tonalidad (Key) y escala (Scale).\n\n- **Win / macOS / Linux:** soporte completo para **Windows 64-bit** (VST3), **macOS Universal M1–M4/Intel** (VST3 + AU) y **Linux 64-bit** (VST3, Ubuntu 24.04 LTS + `install.sh` mejorado). Todos incluyen instalador automático y versión portable. ~ What\u0027s New in v2.1.0**\n\n- **DSP \u0026 Tuning:** upgraded *Retune Speed* curve (from transparent correction to aggressive hard-tune/robot), more natural *Humanize*, tighter *Low-Latency* sync, smoother *A4 Ref Hz*, and piano *Preview* bypass fix.\n\n- **UI \u0026 Themes:** refined Light Theme contrast and colors, cleaner Orb \u0026 compact OLED display, and fixed Piano/Key/Scale synchronization.\n\n- **Win / macOS / Linux:** full cross-platform support for **Windows 64-bit** (VST3), **macOS Universal M1–M4/Intel** (VST3 + AU), and **Linux 64-bit** (VST3, Ubuntu 24.04 LTS + improved `install.sh`). Both installer and portable packages included."
+                         },
                          {
                              "version":  "2.0.0",
                              "date":  "Dic 2026",
