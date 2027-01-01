@@ -1,0 +1,208 @@
+[
+    {
+        "title":  "Isfanta-tune Pro",
+        "slug":  "isfanta-tune-pro",
+        "cover":  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJTFTw2zsC2ySr1wruyxmixYlM9FupYkqP8OqOvQtAVdCon0jDRcrWMbdRl8qJHy_voNEgoa1pkzSwL3RoSo8fnA1VJAWY6R7b2gQmvwdtFLnTBet8jVdaj3yPiJEUb1NWyBE8_ADos_0aP8TaQlBW7kK3Serv_66uCnR-Q18VXXleuKSYBI4osykzT18/s1600/image.png",
+        "cardCover":  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJTFTw2zsC2ySr1wruyxmixYlM9FupYkqP8OqOvQtAVdCon0jDRcrWMbdRl8qJHy_voNEgoa1pkzSwL3RoSo8fnA1VJAWY6R7b2gQmvwdtFLnTBet8jVdaj3yPiJEUb1NWyBE8_ADos_0aP8TaQlBW7kK3Serv_66uCnR-Q18VXXleuKSYBI4osykzT18/s1600/image.png",
+        "coverFallback":  "",
+        "coverIsVertical":  false,
+        "isWeb":  false,
+        "appUrl":  "",
+        "youtubeId":  "",
+        "payhipId":  "VOj6K",
+        "category":  "Vst3, Vocal-Pitch",
+        "categoriesList":  [
+                               "Vst3",
+                               "Vocal-Pitch"
+                           ],
+        "version":  "2.0.0",
+        "size":  "6.5 MB",
+        "platform":  "Windows 64-bit / macOS Universal / Linux x64",
+        "price":  "19",
+        "badge":  "NEW",
+        "descEs":  "Afinador vocal VST3 en tiempo real de última generación y ultra liviano en CPU. Combina corrección precisa con YIN adaptativo, vibrato inteligente con ducking automático, entrada MIDI en vivo, interfaz vectorial moderna personalizable con modo Light UI y soporte para Windows, macOS (Apple Silicon + Intel) y Linux.",
+        "descEn":  "Next-gen real-time VST3 vocal pitch corrector that is ultra-light on CPU. Combines precision adaptive YIN tuning, smart vibrato with automatic ducking, live MIDI input, a modern customizable vector UI with Light UI mode, and native builds for Windows, macOS (Apple Silicon + Intel), and Linux.",
+        "featuresEs":  [
+                           "Multiplataforma: Windows 64-bit (Setup.exe + Portable), macOS Universal M1-M4/Intel (.dmg) y Linux x64",
+                           "Soporte multi-sample-rate (44.1 a 96+ kHz)",
+                           "CPU ultra bajo (~3.5% de 1 núcleo a 44.1 kHz, ~5% a 96 kHz)",
+                           "Vibrato 2.0 desacoplado de Retune Speed con ducking inteligente",
+                           "Entrada MIDI en vivo (nota exacta o cuantización a acorde)",
+                           "Modo Low Latency (~2.54 ms) y transiciones sin clics en Bypass y Mix",
+                           "Estabilidad en consonantes, respiraciones y voces aireadas",
+                           "WSOLA estéreo L+R inteligente con precisión sub-sample",
+                           "Orbe visual 3D reactivo + modo Light UI minimalista",
+                           "Perillas con inercia suave y edición numérica con doble clic (sin bordes)",
+                           "Piano interactivo con preview senoidal, 11 escalas y muteo en vivo",
+                           "Motor de temas con skins guardables, negro puro y selector de color",
+                           "Validado: 11/11 tests DSP y 47/47 Steinberg VST3 Validator"
+                       ],
+        "featuresEn":  [
+                           "Cross-platform: Windows 64-bit (Setup.exe + Portable), macOS Universal M1-M4/Intel (.dmg) \u0026 Linux x64",
+                           "Multi-sample-rate support (44.1 to 96+ kHz)",
+                           "Ultra-low CPU (~3.5% of 1 core at 44.1 kHz, ~5% at 96 kHz)",
+                           "Vibrato 2.0 decoupled from Retune Speed with smart natural ducking",
+                           "Live MIDI input (exact single-note target or chord quantization)",
+                           "Low Latency mode (~2.54 ms) with click-free Bypass \u0026 Mix",
+                           "Solid consonant, breath, and airy-vocal tracking",
+                           "Smart stereo L+R WSOLA with sub-sample phase alignment",
+                           "Reactive visual orb + minimalist Light UI toggle",
+                           "Smooth inertia knobs with borderless double-click numeric entry",
+                           "Interactive piano with sine preview, 11 scales \u0026 live note muting",
+                           "Theme engine with saved custom skins, pure black \u0026 hue slider",
+                           "Verified: 11/11 DSP tests \u0026 47/47 Steinberg VST3 Validator"
+                       ],
+        "versions":  [
+                         {
+                             "version":  "2.0.0",
+                             "date":  "Dic 2026",
+                             "size":  "6.5 MB",
+                             "variantId":  "",
+                             "changelog":  "• Compilación multiplataforma: Windows 64-bit (Setup.exe + Portable.zip), macOS Universal arm64/x86_64 (.dmg arrastrar y soltar + Desbloquear_en_Mac.command) y Linux x64 (.tar.gz + install.sh). Notas: macOS y Linux en fase beta inicial; en macOS ejecutar Desbloquear_en_Mac.command si Gatekeeper avisa.\u003cbr/\u003e• Optimización masiva de CPU (8x a 29x más rápido): YIN de 2 etapas decimado en float y fast-paths (~3.5% de 1 núcleo a 44.1 kHz y ~5% a 96 kHz).\u003cbr/\u003e• Vibrato 2.0 desacoplado de Retune Speed y Humanize, con ducking inteligente por ventana (~210 ms) que distingue slides suaves de vibrato natural, rate ramp orgánico y micro-trémolo sutil.\u003cbr/\u003e• Entrada MIDI en vivo (IEventList): 1 tecla clava la nota exacta (±14 st) o varias teclas cuantizan al acorde; al soltar vuelve automático a la escala de la UI.\u003cbr/\u003e• WSOLA estéreo L+R inteligente con protección de contrafase, refinamiento parabólico sub-sample y escalado multi-sample-rate (44.1 a 96+ kHz).\u003cbr/\u003e• Mayor estabilidad en consonantes, respiraciones y voces agudas con aire (ratio congelado intra-frase, filtro por confianza y onset de vibrato corregido en notas desafinadas).\u003cbr/\u003e• Bypass y Mix suavizados sin clics; Low Latency (~2.54 ms).\u003cbr/\u003e• Nueva fluidez UI: cacheo offscreen HiDPI, perillas con inercia a 60 FPS, edición numérica minimalista con doble clic (sin delineado) en los 9 controles y toggle Light UI al lado del orbe (sincronía de porcentaje corregida).\u003cbr/\u003e• Validado con 11/11 tests de regresión DSP y 47/47 en Steinberg VST3 Validator. ~ • Cross-platform release: Windows 64-bit (Setup.exe + Portable.zip), macOS Universal arm64/x86_64 (drag-and-drop .dmg + Desbloquear_en_Mac.command), and Linux x64 (.tar.gz + install.sh). Note: macOS/Linux builds are initial beta; run Desbloquear_en_Mac.command if Gatekeeper prompts on macOS.\u003cbr/\u003e• Massive CPU optimization (8x-29x faster): 2-stage decimated float YIN \u0026 per-sample fast-paths (~3.5% of 1 core at 44.1 kHz, ~5% at 96 kHz).\u003cbr/\u003e• Vibrato 2.0 decoupled from Retune Speed \u0026 Humanize, with smart ~210 ms zero-crossing natural vibrato ducking (ignores gentle scoops), organic rate ramp, and subtle coupled micro-tremolo.\u003cbr/\u003e• Live MIDI input (IEventList): hold 1 key for exact note lock (±14 st) or chords for harmonic quantization; auto-returns to the UI scale on release.\u003cbr/\u003e• Smart stereo L+R WSOLA with phase guard, sub-sample parabolic jump refinement, and full multi-sample-rate scaling (44.1-96+ kHz).\u003cbr/\u003e• Improved consonant, breath, and airy-vocal stability (intra-phrase ratio lock, confidence-weighted tracking, and fixed vibrato onset on off-pitch notes).\u003cbr/\u003e• Click-free smoothed Bypass and Mix; Low Latency (~2.54 ms).\u003cbr/\u003e• Upgraded UI responsiveness: HiDPI offscreen caching, 60 FPS smooth knob inertia, borderless minimal double-click numeric entry on all 9 controls, and minimalist Light UI toggle beside the orb (live display sync fix included).\u003cbr/\u003e• Passed 11/11 DSP regression tests and 47/47 Steinberg VST3 Validator tests."
+                         }
+                     ],
+        "captures":  [
+
+                     ],
+        "videoUrl":  "",
+        "videoThumb":  ""
+    },
+    {
+        "title":  "Isfanta-tune - Underpedia Edition",
+        "slug":  "isfanta-tune---underpedia-edition",
+        "cover":  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhWzM3U70C_UKHSD4eBq3BP03C1tqUojUIdogGIqFwvZJ3W7pg47ZawONE7q-zjsbsphmsCgikr4mQcjwfkW0XxGz6r9QaZJOFV4bAznrHLOGHxSVFWM6-P669JHTMKPnq_w9bYYqg8QzZfsieuzc14iwT_BhxEoRN5XGgO8ZiM5kDMefyBJg6vl3P0SoM/s1600/image.png",
+        "cardCover":  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhWzM3U70C_UKHSD4eBq3BP03C1tqUojUIdogGIqFwvZJ3W7pg47ZawONE7q-zjsbsphmsCgikr4mQcjwfkW0XxGz6r9QaZJOFV4bAznrHLOGHxSVFWM6-P669JHTMKPnq_w9bYYqg8QzZfsieuzc14iwT_BhxEoRN5XGgO8ZiM5kDMefyBJg6vl3P0SoM/s1600/image.png",
+        "coverFallback":  "",
+        "coverIsVertical":  false,
+        "isWeb":  false,
+        "appUrl":  "",
+        "youtubeId":  "",
+        "payhipId":  "alKr3",
+        "category":  "Vst3, Vocal-Pitch",
+        "categoriesList":  [
+                               "Vst3",
+                               "Vocal-Pitch"
+                           ],
+        "version":  "1.0.1",
+        "size":  "1.5 MB",
+        "platform":  "Windows 64-bit",
+        "price":  "0",
+        "badge":  "UPDATE",
+        "descEs":  "Plugin VST3 de corrección vocal en tiempo real directo, liviano y de alto impacto visual. Diseñado con motor DSP de alta precisión para lograr desde afinación melódica transparente hasta el sonido robótico clásico (T-Pain / Trap / Urban) con latencia ultra baja (aprox. 2.54 ms) y cero configuración compleja.",
+        "descEn":  "High-impact, lightweight real-time VST3 vocal pitch corrector. Engineered with a precision DSP engine to deliver everything from clean, transparent tuning to the classic robotic sound (T-Pain / Trap / Urban) with ultra-low latency (approx. 2.54 ms) and zero complex setup.",
+        "featuresEs":  [
+                           "Interfaz vectorial redimensionable con memoria de sesión",
+                           "3 Skins exclusivas seleccionables",
+                           "Orbe 3D rotatorio reactivo con rejilla esférica, nota y cents",
+                           "Dial LED Retune Speed de 40 segmentos con ajuste fino",
+                           "Piano interactivo con 11 escalas y muteo de notas en vivo",
+                           "Modo Low Latency ultra rápido (aprox. 2.54 ms) para monitoreo",
+                           "Detector YIN adaptativo de alta resolución (68 Hz a 950 Hz)",
+                           "Detector ZCR de sibilantes y consonantes sordas anti-ceceo",
+                           "Motor de pitch-shift WSOLA con crossfade Hann sin bombeo",
+                           "Certificado y aprobado en los 47/47 tests de Steinberg VST3 Validator"
+                       ],
+        "featuresEn":  [
+                           "Resizable vector UI with persistent session memory",
+                           "3 Selectable exclusive skins",
+                           "Dynamic 3D rotating reactive orb with full wireframe, pitch \u0026 cents display",
+                           "40-segment LED Retune Speed dial with fine adjust",
+                           "Interactive piano keyboard with 11 scales \u0026 live note muting",
+                           "Ultra-fast Low Latency mode (approx. 2.54 ms) for tracking",
+                           "High-resolution adaptive YIN pitch detector (68 Hz - 950 Hz)",
+                           "Intelligent ZCR sibilant de-esser (no harsh consonants)",
+                           "Period-synced dual-tap WSOLA engine with Hann crossfade",
+                           "Passed all 47/47 tests on Steinberg VST3 Validator"
+                       ],
+        "versions":  [
+                         {
+                             "version":  "1.0.1",
+                             "date":  "Dic 2026",
+                             "size":  "1.5 MB",
+                             "variantId":  "",
+                             "changelog":  "• Rediseño visual del orbe en vivo: nueva esfera 3D con rejilla esférica rotatoria completa (8 meridianos y 5 paralelos de borde a borde).\u003cbr/\u003e• Sombreado volumétrico radial, reflejo curvo tipo domo de vidrio, aro Fresnel interior y anillo orbital 3D envolvente.\u003cbr/\u003e• Mayor legibilidad de nota y cents: núcleo central de alto contraste, sombra tipográfica sutil, fuente ampliada para la nota detectada, punto indicador en el arco de cents y corrección de formato -0 ct.\u003cbr/\u003e• Interfaz más limpia: se eliminaron las gotas decorativas del fondo, la estrella sobre el orbe y la rejilla en perspectiva detrás de la escala y el piano.\u003cbr/\u003e• Validado al 100% en los 47/47 tests oficiales del VST3 Validator de Steinberg. ~ • Redesigned 3D Live Tuner Orb featuring a full edge-to-edge rotating spherical wireframe grid (8 meridians \u0026 5 parallels).\u003cbr/\u003e• Volumetric radial shading, curved glass dome highlight, inner Fresnel rim, and full 3D wraparound orbital ring.\u003cbr/\u003e• Improved pitch \u0026 cents readability: deeper radial contrast core, subtle text drop shadow, larger detected-note font, glowing cents-arc indicator dot, and -0 ct formatting fix.\u003cbr/\u003e• Cleaner UI: removed background droplets, orb starburst, and the perspective grid behind the scale selector and piano keyboard.\u003cbr/\u003e• Passed all 47/47 official tests on Steinberg VST3 Validator."
+                         },
+                         {
+                             "version":  "1.0.0",
+                             "date":  "Nov 2026",
+                             "size":  "1 MB",
+                             "variantId":  "",
+                             "changelog":  "• Lanzamiento oficial de Underpedia Edition (Powered by Isfanta-Tune v1.0.0).\u003cbr/\u003e• Interfaz vectorial redimensionable (440x396 base) con memoria automática entre sesiones.\u003cbr/\u003e• 3 Skins seleccionables: Underpedia Gold, Noir Gold y T-Pain Crimson (guardado en AppData).\u003cbr/\u003e• Orbe reactivo en tiempo real con nota detectada, objetivo y cents (-50 a +50 ct).\u003cbr/\u003e• Dial LED de 40 segmentos para Retune Speed con ajuste fino (Shift + arrastrar).\u003cbr/\u003e• Selector de tonalidad y piano interactivo con 11 escalas y muteo individual al vuelo.\u003cbr/\u003e• Modo Low Latency de aprox. 2.54 ms para grabar voces en directo sin eco ni clics.\u003cbr/\u003e• Algoritmo YIN adaptativo de 68 Hz a 950 Hz con interpolación parabólica sub-cent.\u003cbr/\u003e• Detector de sibilantes ZCR automático para consonantes (S, T, F, SH) limpias sin ceceo.\u003cbr/\u003e• Cuantizador magnético inteligente con histéresis dinámica anti-oscilación.\u003cbr/\u003e• Pitch-shifter WSOLA sincronizado al período vocal con crossfade Hann de amplitud constante.\u003cbr/\u003e• Probado y validado al 100% en los 47/47 tests oficiales del VST3 Validator de Steinberg. ~ • Official launch of Underpedia Edition (Powered by Isfanta-Tune v1.0.0).\u003cbr/\u003e• Resizable vector GUI (440x396 base) with persistent size memory across sessions.\u003cbr/\u003e• 3 Selectable Skins: Underpedia Gold, Noir Gold, and T-Pain Crimson (saved in AppData).\u003cbr/\u003e• Real-time reactive visual orb displaying detected pitch, target note, and cents (-50 to +50 ct).\u003cbr/\u003e• 40-segment LED Retune Speed dial with fine adjustment (Shift + drag).\u003cbr/\u003e• Interactive keyboard with 11 musical scales and real-time custom note muting.\u003cbr/\u003e• Ultra-low latency mode (approx. 2.54 ms) for live tracking with zero echo or clicks.\u003cbr/\u003e• High-res adaptive YIN detection (68 Hz to 950 Hz) with sub-cent precision.\u003cbr/\u003e• Automatic ZCR sibilant detection preventing harsh robotic artifacts on consonants.\u003cbr/\u003e• Smart Gray-Zone quantizer with dynamic musical hysteresis.\u003cbr/\u003e• Period-synced dual-tap WSOLA engine with constant-amplitude Hann crossfade.\u003cbr/\u003e• Passed all 47/47 official tests on Steinberg VST3 Validator."
+                         }
+                     ],
+        "captures":  [
+
+                     ],
+        "videoUrl":  "",
+        "videoThumb":  ""
+    },
+    {
+        "title":  "Myphone Recorder",
+        "slug":  "myphone-recorder",
+        "cover":  "https://i.ytimg.com/vi/lVZim4voimM/oar2.jpg",
+        "cardCover":  "https://i.ytimg.com/vi/lVZim4voimM/oar2.jpg",
+        "coverFallback":  "https://i.ytimg.com/vi/lVZim4voimM/hqdefault.jpg",
+        "coverIsVertical":  true,
+        "isWeb":  false,
+        "appUrl":  "",
+        "youtubeId":  "lVZim4voimM",
+        "payhipId":  "o1egN",
+        "category":  "Visualizer, Web App",
+        "categoriesList":  [
+                               "Visualizer",
+                               "Web App"
+                           ],
+        "version":  "1.0.1",
+        "size":  "107kb",
+        "platform":  "Web / iOS / Android",
+        "price":  "0",
+        "badge":  "",
+        "descEs":  "MyPhone Recorder es un visualizador de audio estilo iPhone que transforma cualquier beat en una Story lista para publicar. Carga tu audio, reproduce y graba en tiempo real la pantalla con la onda animada y el contador de tiempo, y exporta el resultado como video 1080×1920 (formato 9:16) ideal para Instagram Stories, TikTok y Reels.",
+        "descEn":  "MyPhone Recorder is an iPhone style audio visualizer that turns any beat into a story-ready video. Load your audio, play it and record the screen in real time with the animated waveform and timer, then export the result as a 1080×1920 (9:16) video ready for Instagram Stories, TikTok and Reels.",
+        "featuresEs":  [
+                           "Grabación de video en tiempo real directamente desde el navegador",
+                           "Exportación en formato Story 9:16 (1080×1920) listo para redes",
+                           "Exportación en MP4 en navegadores Chromium (Chrome, Edge, Brave, Opera)",
+                           "Exportación en WebM en Firefox (limitación del navegador)",
+                           "Visualizador de onda central animado y reactivo al audio",
+                           "Interfaz idéntica a las Notas de Voz de iOS",
+                           "Carga tu propio beat en MP3, WAV u otros formatos",
+                           "Funciona sin instalar software pesado",
+                           "Compatible con móvil y escritorio",
+                           "Controles de reproducción, scrubber arrastrable y contador de tiempo"
+                       ],
+        "featuresEn":  [
+                           "Real-time video recording straight from the browser",
+                           "Story format 9:16 (1080×1920) export ready for social media",
+                           "MP4 export on Chromium browsers (Chrome, Edge, Brave, Opera)",
+                           "WebM export on Firefox (browser limitation)",
+                           "Animated central waveform reactive to the audio",
+                           "Interface identical to iOS Voice Memos",
+                           "Load your own beat in MP3, WAV and more",
+                           "Runs without heavy software installs",
+                           "Works on mobile and desktop",
+                           "Playback controls, draggable scrubber and timer"
+                       ],
+        "versions":  [
+                         {
+                             "version":  "1.0.0",
+                             "date":  "2026-10-11",
+                             "size":  "—",
+                             "variantId":  "",
+                             "changelog":  "Versión estable con motor de render HD y grabación 9:16 ~ Stable version with HD render engine and 9:16 recording"
+                         },
+                         {
+                             "version":  "1.0.1",
+                             "date":  "2026-10-24",
+                             "size":  "—",
+                             "variantId":  "",
+                             "changelog":  "Se eliminaron errores y problemas al exportar ~ Bugs and problems were eliminated when exporting"
+                         }
+                     ],
+        "captures":  [
+
+                     ],
+        "videoUrl":  "",
+        "videoThumb":  ""
+    }
+]
